@@ -20,11 +20,34 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const spotsLeft = details.max_participants - details.participants.length;
 
+        // Build participants section
+        const participants = details.participants || [];
+        let participantsHtml = `<div class="participants"><h5>Participants</h5>`;
+        if (participants.length) {
+          participantsHtml += "<ul>";
+          participantsHtml += participants
+            .map((p) => {
+              const nameOrEmail = p;
+              const initial = (nameOrEmail.split("@")[0] || nameOrEmail).trim().slice(0, 1).toUpperCase();
+              return `
+                <li class="participant-item">
+                  <span class="participant-initial">${initial}</span>
+                  <span class="participant-name">${nameOrEmail}</span>
+                </li>`;
+            })
+            .join("");
+          participantsHtml += "</ul>";
+        } else {
+          participantsHtml += `<p class="no-participants info">No participants yet</p>`;
+        }
+        participantsHtml += `</div>`;
+
         activityCard.innerHTML = `
           <h4>${name}</h4>
           <p>${details.description}</p>
           <p><strong>Schedule:</strong> ${details.schedule}</p>
           <p><strong>Availability:</strong> ${spotsLeft} spots left</p>
+          ${participantsHtml}
         `;
 
         activitiesList.appendChild(activityCard);
